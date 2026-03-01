@@ -15,7 +15,7 @@
 ## Installation
 
 ```bash
-npm i @li0ard/widevine
+npm i @li0ard/widevineproto
 ```
 
 ## Building
