@@ -1,0 +1,161 @@
+// Copyright 2018 Google LLC. All Rights Reserved. This file and proprietary
+// source code may only be used and distributed under the Widevine License
+// Agreement.
+
+syntax = "proto2";
+
+package video_widevine;
+
+// need this if we are using libprotobuf-cpp-2.3.0-lite
+option optimize_for = LITE_RUNTIME;
+option java_package = "com.google.video.widevine.protos";
+
+// ----------------------------------------------------------------------------
+// dtcp_usage.proto
+// ----------------------------------------------------------------------------
+// Description of section:
+//   Definitions of the protocol buffer message used for DTCP2 usage rules.
+
+message DTCPUsageRules {
+  // This field indicates the value of Retention_State.
+  enum RetentionState {
+    // (-- api-linter: core::0126::unspecified=disabled
+    //     aip.dev/not-precedent: name and values are defined in the DTCP
+    //     specification. --)
+    // Forever
+    RETENTION_STATE_FOREVER = 0;
+    // 1 week
+    RETENTION_STATE_1_WEEK = 1;
+    // 2 day
+    RETENTION_STATE_2_DAYS = 2;
+    // 1 day
+    RETENTION_STATE_1_DAY = 3;
+    // 12 hours
+    RETENTION_STATE_12_HOURS = 4;
+    // 6 hours
+    RETENTION_STATE_6_HOURS = 5;
+    // 3 hours
+    RETENTION_STATE_3_HOURS = 6;
+    // 90 minutes
+    RETENTION_STATE_90_MINUTES = 7;
+  }
+
+  // This field indicates Copy Control Information (CCI).
+  enum CopyControlInfo {
+    // Copy freely
+    COPY_FREE = 0;
+    // No more copies
+    COPY_NO_MORE = 1;
+    // One time copy
+    COPY_ONE = 2;
+    // Copy not allowed
+    COPY_NEVER = 3;
+  }
+
+  // This field indicates Analog Protection System (APS) used to block
+  // recording devices.
+  enum AnalogProtectionSystem {
+    // Copy freely, APS is off
+    APS_OFF = 0;
+    // APS is on, Type 1 (AGC)
+    APS_TYPE1 = 1;
+    // APS is on, Type 2 (AGC + 2L Colorstripe)
+    APS_TYPE2 = 2;
+    // APS is on, Type 3 (AGC + 4L Colorstripe)
+    APS_TYPE3 = 3;
+  }
+
+  // This field indicates the value of the Image Constraint Token (ICT) that
+  // controls downsampling of high-definition video.
+  enum ImageConstraintToken {
+    // HD analog output, Constrained Image
+    ICT_CONSTRAINED = 0;
+    //  HD analog out
+    ICT_HD_ANALOG = 1;
+  }
+
+  // This field indicates the value of Analog Sunset Token (AST) used to limit
+  // playback to standard definition (SD) only
+  enum AnalogSunsetToken {
+    // Asserted
+    AST_ASSERTED = 0;
+    // Unasserted
+    AST_UNASERTED = 1;
+  }
+
+  // This field indicates the value of Digital Only Token (DOT) used to restrict
+  // output to digital only.
+  enum DigitalOnlyToken {
+    // Asserted
+    DOT_ASSERTED = 0;
+    // Unasserted
+    DOT_UNASSERTED = 1;
+  }
+
+  // This field indicates the value of Audio Enhanced Token (AET).
+  enum AudioEnhancedToken {
+    // Asserted
+    AET_ASSERTED = 0;
+    // Unasserted
+    AET_UNASSERTED = 1;
+  }
+
+  // This field indicates the value of Standard Digital Output (SDO) token.
+  enum StandardDigitalOutputToken {
+    // Unasserted
+    SDO_UNASSEERTED = 0;
+    // Asserted, L2 protection is permitted
+    SDO_ASSEERTED = 1;
+  }
+
+  // This field indicates the value of High Dynamic Rnage (HDR) token.
+  enum HighDynamicRangeToken {
+    // Unasserted, SDR conversion is permitted
+    HDR_UNASSERTED = 0;
+    // Unasserted, SDR conversion is not permitted
+    HDR_ASSERTED = 1;
+  }
+
+  // This field indicates the value of the L2 Protection Only token.
+  enum L2ProtectionOnlyToken {
+    // Unasserted
+    L2_ONLY_UNASSERTED = 0;
+    // Aasserted (L2 protection onl)
+    L2_ONLY_ASSERTED = 1;
+  }
+
+  // This field indicates the value of the Enhanced Image (EI) token
+  enum EnhancedImageToken {
+    // Unasserted, Non-Enhanced Image
+    EI_UNASSERTED = 0;
+    // Asserted, Enhanced Image
+    EI_ASSERTED = 1;
+  }
+
+  // This field indicates whether a further Bound Copy can be made from a
+  // Bound Copy retained in accordance with the RetentionStatefield.
+  enum FurtherBoundCopy {
+    // Further Bound Copy Prohibited
+    FBC_PROHIBITED = 0;
+    // Further Bound Copy Permitted
+    FBC_PERMITTED = 1;
+  }
+
+  // Indicates if Digital Transmission Control Protection 2 (DTCP2) is required.
+  optional bool require_dtcp2 = 1 [default = false];
+  optional CopyControlInfo copy_control = 2;
+  optional bool encryption_plus = 3;
+  optional RetentionState retention_state = 4;
+  optional AnalogProtectionSystem analog_protection_system = 5;
+  optional ImageConstraintToken image_constraint_token = 6;
+  optional AnalogSunsetToken analog_sunset_token = 7;
+  optional DigitalOnlyToken digital_only_token = 8;
+  optional AudioEnhancedToken audio_enhanced_token = 9;
+  optional uint32 copy_count = 10;
+  optional StandardDigitalOutputToken standard_digital_token = 11;
+  optional HighDynamicRangeToken high_dynamic_token = 12;
+  optional L2ProtectionOnlyToken l2_only_token = 13;
+  optional EnhancedImageToken enhaned_image_token = 14;
+  optional uint32 retention_time = 15;
+  optional FurtherBoundCopy further_copy = 16;
+}

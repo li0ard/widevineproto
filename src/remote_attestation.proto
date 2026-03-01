@@ -1,0 +1,30 @@
+// Copyright 2018 Google LLC. All Rights Reserved. This file and proprietary
+// source code may only be used and distributed under the Widevine License
+// Agreement.
+
+syntax = "proto2";
+
+package video_widevine;
+import "client_identification.proto";
+
+// need this if we are using libprotobuf-cpp-2.3.0-lite
+option optimize_for = LITE_RUNTIME;
+option java_package = "com.google.video.widevine.protos";
+
+// ----------------------------------------------------------------------------
+// remote_attestation.proto
+// ----------------------------------------------------------------------------
+// Description of section:
+//   Remote attestation is used by ChromeOS device to authenticate itself
+//   to Widevine services for both licensing and keybox provisioning.
+
+message RemoteAttestation {
+  // Encrypted ClientIdentification message containing the device remote
+  // attestation certificate. Required.
+  optional EncryptedClientIdentification certificate = 1;
+  // Bytes of salt which were added to the remote attestation challenge prior to
+  // signing it. Required.
+  optional bytes salt = 2;
+  // Signed remote attestation challenge + salt. Required.
+  optional bytes signature = 3;
+}
